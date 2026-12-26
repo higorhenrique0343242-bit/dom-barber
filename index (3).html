@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Dom Barber — cortes, barba e agendamento.">
+<title>Dom Barber | Barbearia</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--gold:#c9a45c;--gold2:#ead39c;--white:#f6f3ed;--muted:#aaa49a;--line:#302d28;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(15,15,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:1.2rem;font-weight:900;letter-spacing:2.5px}.logo span{color:var(--gold)}nav{display:flex;gap:28px;color:#c9c4bb;font-size:.92rem}nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--gold);color:#17130d;border:0;border-radius:4px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.hero{min-height:630px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,8,8,.94),rgba(8,8,8,.72) 48%,rgba(8,8,8,.18)),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1900&q=90') center 38%/cover}.hero-copy{max-width:650px;padding:90px 0}.eyebrow{color:var(--gold2);font-size:.76rem;font-weight:800;letter-spacing:3px;text-transform:uppercase}h1{font-size:clamp(3rem,7vw,5.7rem);line-height:1.02;letter-spacing:-2px;margin:18px 0}h1 span{color:var(--gold)}.lead{color:#d0cbc2;font-size:1.08rem;max-width:550px;margin:0 0 30px}.section{padding:85px 0}.section.dark{background:#151515}.head{max-width:670px;margin-bottom:38px}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:10px 0 14px}.muted{color:var(--muted)}.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-photo{min-height:420px;border-radius:7px;background:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1100&q=85') center/cover}.ticks{padding:0;list-style:none;color:var(--muted)}.ticks li{margin:12px 0}.ticks li:before{content:"✦";color:var(--gold);margin-right:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.card-body{padding:22px}.card h3{margin:4px 0}.price{color:var(--gold2);font-weight:900;font-size:1.25rem}.barber-photo{width:100%;height:280px;object-fit:cover;display:block;filter:saturate(.8)}.tag{color:var(--gold2);font-size:.75rem;letter-spacing:1.6px;text-transform:uppercase;font-weight:800}
+.booking{background:linear-gradient(145deg,#211e18,#151515 65%);border:1px solid #4a3b22;border-radius:9px;padding:clamp(22px,4vw,42px)}.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.9rem;color:#ddd5c7}.field input,.field select{width:100%;padding:13px 14px;background:#111;border:1px solid #514735;color:var(--white);border-radius:4px}.field input:focus,.field select:focus{outline:2px solid var(--gold)}.barber-options{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.barber-option{position:relative;cursor:pointer}.barber-option input{position:absolute;opacity:0}.barber-option label{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#111;cursor:pointer;height:100%}.barber-option img{width:100%;height:145px;object-fit:cover;display:block}.barber-option span{display:block;padding:10px;font-weight:700}.barber-option small{display:block;color:var(--muted);font-weight:400}.barber-option input:checked+label{border:2px solid var(--gold);box-shadow:0 0 0 2px rgba(201,164,92,.15)}.note{font-size:.85rem;color:var(--muted);margin:14px 0 20px}.status{margin-top:14px;color:var(--gold2);font-size:.92rem}.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.contact div{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.contact strong{display:block;color:var(--gold2);margin-bottom:6px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){nav{display:none}.nav{height:68px}.nav>.btn{padding:10px 13px;font-size:.85rem}.hero{min-height:600px;background-position:60% center}.section{padding:62px 0}.about{grid-template-columns:1fr;gap:25px}.about-photo{min-height:300px}.cards{grid-template-columns:1fr}.barber-options{grid-template-columns:1fr 1fr}.barber-option img{height:155px}.booking-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.contact{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#inicio">DOM <span>BARBER</span></a>
+<nav><a href="#sobre">A barbearia</a><a href="#servicos">Serviços</a><a href="#equipe">Nossa equipe</a><a href="#agendar">Agendamento</a></nav>
+<a class="btn" href="#agendar">Agendar horário</a>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap"><div class="hero-copy">
+<div class="eyebrow">Precisão • Estilo • Experiência</div>
+<h1>Seu visual.<br><span>Em outro nível.</span></h1>
+<p class="lead">Cortes bem executados, cuidado em cada detalhe e uma experiência feita para você sair renovado.</p>
+<a class="btn" href="#agendar">Reserve seu horário</a>
+</div></div></section>
+
+<section class="section" id="sobre"><div class="wrap about">
+<div><div class="eyebrow">Bem-vindo à Dom Barber</div><h2>Mais que um corte. Um padrão de cuidado.</h2>
+<p class="muted">Um ambiente moderno para quem valoriza técnica, personalidade e atendimento atencioso. Escolha seu serviço e agende com o profissional da sua preferência.</p>
+<ul class="ticks"><li>Atendimento com hora marcada</li><li>Profissionais selecionados</li><li>Ambiente confortável e moderno</li></ul></div>
+<div class="about-photo" role="img" aria-label="Barbeiro realizando acabamento em um corte masculino"></div>
+</div></section>
+
+<section class="section dark" id="servicos"><div class="wrap">
+<div class="head"><div class="eyebrow">Menu de serviços</div><h2>O cuidado começa aqui.</h2><p class="muted">Valores ilustrativos: confirme e atualize os preços com a barbearia antes de publicar para clientes.</p></div>
+<div class="cards">
+<article class="card"><div class="card-body"><div class="tag">01 / Cabelo</div><h3>Corte masculino</h3><p class="muted">Clássico, degradê ou personalizado, com acabamento detalhado.</p><div class="price">R$ 35</div></div></article>
+<article class="card"><div class="card-body"><div class="tag">02 / Barba</div><h3>Barba desenhada</h3><p class="muted">Modelagem e alinhamento para valorizar seu estilo.</p><div class="price">R$ 25</div></div></article>
+<article class="card"><div class="card-body"><div class="tag">03 / Experiência completa</div><h3>Cabelo + barba</h3><p class="muted">Um cuidado completo para renovar o visual.</p><div class="price">R$ 55</div></div></article>
+</div></div></section>
+
+<section class="section" id="equipe"><div class="wrap">
+<div class="head"><div class="eyebrow">Quem cuida do seu estilo</div><h2>Escolha seu barbeiro.</h2><p class="muted">Fotos e nomes abaixo são demonstrativos. Substitua pelos profissionais reais e autorizados.</p></div>
+<div class="cards">
+<article class="card"><img class="barber-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Foto ilustrativa do barbeiro Rafael"><div class="card-body"><div class="tag">Especialista em degradê</div><h3>Rafael</h3><p class="muted">Cortes modernos e acabamento.</p></div></article>
+<article class="card"><img class="barber-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85" alt="Foto ilustrativa do barbeiro Lucas"><div class="card-body"><div class="tag">Especialista em barba</div><h3>Lucas</h3><p class="muted">Barba, desenho e cortes clássicos.</p></div></article>
+<article class="card"><img class="barber-photo" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=85" alt="Foto ilustrativa do barbeiro Matheus"><div class="card-body"><div class="tag">Corte personalizado</div><h3>Matheus</h3><p class="muted">Consultoria de estilo e acabamento.</p></div></article>
+</div></div></section>
+
+<section class="section dark" id="agendar"><div class="wrap">
+<div class="head"><div class="eyebrow">Agendamento online</div><h2>Reserve seu horário.</h2><p class="muted">Escolha o serviço, o profissional, a data e um horário sugerido. Seu pedido será enviado ao WhatsApp da barbearia para confirmação.</p></div>
+<div class="booking">
+<form id="bookingForm" class="booking-grid">
+<div class="field full"><label>Escolha seu barbeiro</label>
+<div class="barber-options">
+<div class="barber-option"><input type="radio" id="rafael" name="barber" value="Rafael" required checked><label for="rafael"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt=""><span>Rafael<small>Degradê e cortes modernos</small></span></label></div>
+<div class="barber-option"><input type="radio" id="lucas" name="barber" value="Lucas"><label for="lucas"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt=""><span>Lucas<small>Barba e corte clássico</small></span></label></div>
+<div class="barber-option"><input type="radio" id="matheus" name="barber" value="Matheus"><label for="matheus"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt=""><span>Matheus<small>Corte personalizado</small></span></label></div>
+</div></div>
+<div class="field"><label for="client">Seu nome</label><input id="client" name="client" autocomplete="name" placeholder="Como podemos te chamar?" required></div>
+<div class="field"><label for="phone">Seu WhatsApp</label><input id="phone" name="phone" inputmode="tel" placeholder="(DDD) 99999-9999" required></div>
+<div class="field"><label for="service">Serviço</label><select id="service" name="service"><option>Corte masculino — R$ 35</option><option>Barba desenhada — R$ 25</option><option>Cabelo + barba — R$ 55</option></select></div>
+<div class="field"><label for="date">Data desejada</label><input id="date" name="date" type="date" required></div>
+<div class="field"><label for="time">Horário desejado</label><select id="time" name="time" required><option value="">Selecione um horário</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div>
+<div class="field full"><button class="btn" type="submit">Enviar pedido pelo WhatsApp</button><p class="note">Importante: os horários são sugestões, não disponibilidade em tempo real. O agendamento só fica confirmado depois que a barbearia responder.</p><div class="status" id="status" aria-live="polite"></div></div>
+</form></div></div></section>
+
+<section class="section" id="contato"><div class="wrap"><div class="head"><div class="eyebrow">Estamos à disposição</div><h2>Visite a Dom Barber.</h2><p class="muted">Atualize os dados abaixo com as informações reais da empresa.</p></div>
+<div class="contact"><div><strong>WhatsApp</strong><span class="muted">Adicione o número da barbearia</span></div><div><strong>Endereço</strong><span class="muted">Adicione rua, número e cidade</span></div><div><strong>Funcionamento</strong><span class="muted">Informe os dias e horários reais</span></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Dom Barber</span><span>Precisão em cada detalhe.</span></div></footer>
+<script>
+const BARBER_WHATSAPP = "55DDNUMEROAQUI"; // Troque por 55 + DDD + número, somente dígitos.
+document.getElementById("year").textContent = new Date().getFullYear();
+const dateInput = document.getElementById("date");
+const localToday = new Date();
+const yyyy = localToday.getFullYear();
+const mm = String(localToday.getMonth()+1).padStart(2,"0");
+const dd = String(localToday.getDate()).padStart(2,"0");
+dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const status = document.getElementById("status");
+  if (BARBER_WHATSAPP.includes("DDNUMEROAQUI")) {
+    status.textContent = "Falta configurar o WhatsApp da barbearia no código antes de receber pedidos.";
+    return;
+  }
+  const data = new FormData(this);
+  const barber = data.get("barber");
+  const date = data.get("date").split("-").reverse().join("/");
+  const message = `Olá! Quero solicitar um agendamento na Dom Barber.\nNome: ${data.get("client")}\nMeu WhatsApp: ${data.get("phone")}\nBarbeiro: ${barber}\nServiço: ${data.get("service")}\nData: ${date}\nHorário desejado: ${data.get("time")}\nPor favor, confirmem se está disponível.`;
+  const url = `https://wa.me/${BARBER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener");
+  status.textContent = "O WhatsApp foi aberto com seu pedido. Envie a mensagem para solicitar a confirmação.";
+});
+</script>
+</body></html>
